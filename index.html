@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UG SPE Student Chapter | Internships &amp; Jobs</title>
+<meta name="claude:search" content="Careers hub for the University of Guyana SPE student chapter. Students browse STEM internships, part-time jobs and full-time jobs in Guyana (engineering, science, IT and data, finance, procurement, HSE, tutoring), save listings, upload a CV to get matched roles and improvement tips, and set up email alerts. Similar to a university job board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f2f5fb;--surface:#fff;--ink:#0c1b36;--muted:#4a5a78;--line:#cdd7e8;--blue:#1f4fa3;--blue-ink:#fff;--amber:#f59e0b;--amber-ink:#2b1a00;--tint:#e3ebfa;--ok:#12803f;--fix:#b45309;--teal:#0e7c86;
+--head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1428;--surface:#111f3a;--ink:#eaf0fb;--muted:#9fb0cf;--line:#25365a;--blue:#7ea6ff;--blue-ink:#06122b;--tint:#172a4d;--ok:#4ade80;--fix:#fbbf24;--teal:#5fd3cc;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1428;--surface:#111f3a;--ink:#eaf0fb;--muted:#9fb0cf;--line:#25365a;--blue:#7ea6ff;--blue-ink:#06122b;--tint:#172a4d;--ok:#4ade80;--fix:#fbbf24;--teal:#5fd3cc;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+.sr{position:absolute;left:-9999px}
+
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:14px;font-family:var(--head);font-weight:700;font-size:1.3rem;line-height:1.1}
+.brand small{display:block;font:500 .85rem var(--body);color:var(--muted)}
+.logo{height:56px;width:auto;background:#fff;border-radius:8px;padding:4px;flex:none}
+.updated{font-size:.88rem;color:var(--muted);text-align:right}
+
+.tabs{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto}
+.tabs a{padding:14px 16px;text-decoration:none;font-weight:600;white-space:nowrap;border-bottom:4px solid transparent;color:var(--muted)}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--blue);background:var(--tint)}
+
+.hero{padding:36px 0 18px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);max-width:18ch;margin-bottom:10px}
+.hero p{margin:0;max-width:56ch;color:var(--muted);font-size:1.08rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0 18px}
+.panel h3,.step{font-size:1.15rem;margin-bottom:8px}
+.lbl{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg button,.chips button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-weight:500;padding:6px 14px;font-size:.95rem}
+input[type=search],input[type=email],input[type=text],textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface)}
+.count{font-size:.95rem;color:var(--muted);margin:0 0 10px}
+
+.list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;padding:16px 18px}
+.card.Internship{border-left-color:var(--amber)}
+.card.Part-time{border-left-color:var(--teal)}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tag{font-weight:600;font-size:.8rem;padding:2px 10px;border-radius:999px}
+.tag.Internship{background:var(--amber);color:var(--amber-ink)}
+.tag.Full-time{background:var(--blue);color:var(--blue-ink)}
+.tag.Part-time{background:var(--teal);color:var(--blue-ink)}
+.tag.Field{border:1px solid var(--line);color:var(--muted)}
+.new{font-weight:700;font-size:.8rem;color:var(--ok)}
+.match{margin-left:auto;font-weight:700;color:var(--ok)}
+.card h3{font-size:1.6rem;margin-bottom:2px}
+.meta{margin:0 0 8px;color:var(--muted);font-size:.95rem}.meta strong{color:var(--ink)}
+.desc{margin:0 0 10px;max-width:64ch}
+.sched{margin:0 0 8px;font-weight:500}
+
+.tag.Verified{background:var(--tint);color:var(--ok);border:1px solid var(--ok)}
+.soon{color:var(--fix);font-weight:700}
+.srcnote{font-size:.85rem;color:var(--muted)}
+.report{margin-top:10px;font-size:.92rem}
+.report summary{cursor:pointer;color:var(--muted);width:max-content}
+.report ul{margin:8px 0 0;padding-left:20px}
+.safe{background:var(--tint);border-radius:12px;padding:12px 16px;margin:0 0 16px}
+.safe summary{font-weight:600;cursor:pointer}
+.safe ul{margin:8px 0 0;padding-left:20px}
+.banner{background:var(--amber);color:var(--amber-ink);text-align:center;font-weight:600;padding:8px 16px}
+.why{margin:0 0 10px;font-size:.92rem;color:var(--ok);font-weight:500}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.apply{background:var(--blue);color:var(--blue-ink);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px}
+.save{border:1.5px solid var(--line);background:transparent;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+.save[aria-pressed="true"]{background:var(--tint);border-color:var(--blue)}
+.empty{padding:28px 0;color:var(--muted)}.empty strong{display:block;color:var(--ink)}
+
+.go{background:var(--blue);color:var(--blue-ink);border:0;border-radius:8px;padding:11px 22px;font-weight:600;cursor:pointer}
+.file{margin:8px 0}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check li{display:flex;gap:10px;align-items:baseline}
+.check b{min-width:3.2rem;font-size:.85rem}
+.check .ok b{color:var(--ok)}.check .fix b{color:var(--fix)}
+.note{color:var(--muted);font-size:.92rem;margin:8px 0 0}
+.opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
+.opts label{display:flex;gap:6px;align-items:center}
+.msg{margin-top:12px;font-weight:500}
+.partners ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px}
+footer{border-top:1px solid var(--line);margin-top:28px;padding:20px 0 34px;color:var(--muted);font-size:.9rem}
+[hidden]{display:none!important}
+@media (max-width:560px){.updated{display:none}.brand{font-size:1.1rem}.logo{height:46px}}
+</style>
+</head>
+<body>
+<div class="banner" id="sampleBanner" hidden>Preview: these are sample listings, not real openings.</div>
+<header class="mast"><div class="wrap">
+  <div class="brand"><img class="logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCACgANMDASIAAhEBAxEB/8QAHQAAAgIDAQEBAAAAAAAAAAAAAAgGBwQFCQECA//EAEgQAAEDAwMCBAIIAgcFBgcAAAECAwQFBhEAByESMQgTQVEiYRQVMkJxgZGhI1IWFyQzYnKSU2OCscEJNENWotEYJXOUlcLS/8QAGwEAAgMBAQEAAAAAAAAAAAAABAUAAwYCAQf/xAA3EQABAwIEAwUHAwQDAQAAAAABAAIDBBEFEiExQVFhE3GRodEGFBWBscHwIjLhIzNSYhZCcvH/2gAMAwEAAhEDEQA/AH+0aNGoojRr4cdbZaU46tKEIBUpSjgADuSfTSvbueLCJSX36BtslmdLQShyrujqZbPqGk/fP+I8fjoujoZqx+SEX+g71RPUMgbmeUyFcuOg21TFVCv1eFTYyRkuynQ2D+Ge/wCWqYuLxbbXUZ5bFK+s664njqiM9DZ/41kf8tJDcNzXBddXXVLjrEupylH+8kuFWPkkdkj5DWo8xGceYn/VrX0vsrC0XqHEnpoPVJJsZef7Ysm3neNdRcUKbYGE+hkzuT/pTr8ovjXlhwfTbBaUnP8A4M4g4/NOlN60fzo/1DX0CCMjTIez9Ba3Z+Z9UJ8Tqf8ALyCeSg+MTbyouJardKrFGUcArKEvtj80nP7aui177s+84f0i17igVNIGVJYdBWn/ADIPxD8xrlnrJp9Rn0mot1ClzZEOU0epD8dwoWk/IjnQFT7K07xeFxafEeqJixiVp/qC4XWXOdGky2p8WtUpr7FG3LQqoQyQhNWZT/Ga+biR9sfMc/jpwKVVqbXKPHqtImsTYUhAW1IYWFIWD6gjWQrsOnonZZRpwPAp3T1UdQLsKzdGjRoFEo0a8Jxqh94vEtb9gOvUG3EM1u4E5StIX/Ain/eKHdX+EfmRoimpZal/Zwi5VUszIm5nmwV4TqjApkFc2ozY8SO2MrefcCEJ/EnjVO3P4pdp7dcWxFqkmuPp46aYz1oz/nVhP6Z0kl57iXjuBVDNuqtyJvOUR89LLXyS2OB/z1F9a+k9lWAXqXXPIeqRz4y46RC3em8qHjWihwilWE+pPouTNSnP5JScfrrXs+Naohz+02FGKP8AdzlA/unSp68Kkj7SgPxOmo9n6AC2TzPqgzidST+7yCdii+M2y5biW65bNYpme7jKkSUj9MH9tXJaG6+318pSm27nhSnyM/RVq8t4fLoVg/ppMNtPD2NzbPjVqmX9SIsh1S0OU51oqebUk85AVkjGDkD11aETwcKjWdPS7dSFXChwPU6ZGQptCQE8trBOcE/eHI1na+hwphLGyFrgbcT9fVM6aorHDMWghNjkHXukbsnxF7h7XXO7aW4saTV4kN0sPtyD/a42OMpWftj1AV3HY6cW0Lzty+rZarts1JqbEc4PTwttXqlae6VD2Ok1dhc1HZz9WnYjZMKesjn0Gh5cVv8ARo9NGlyKRo0aNRRGvla0toK1qCUpGSScADX1pbPFduu7bdrt2FQ5RbqdVbK5jjZwpmN26fkVnI/AH30VR0j6uZsLNz5dVTPM2Fhe7gq43730qt/XIrbvb519dJU8IzrkbPmVJ3OOlOOfLz/q7njVK3Ttrfdk09iddNszKXGfc8pt14ApUrGccE84B1efh+tKkWftVWN964yJr8Nt1umRkp6vLUD0FZ/xFRCQfQZOmUrtiR9yNv6FCvNxYkMqjTn0Q1BLTjyQFFJByCjORrWHE48MeIIW/oBs48SeKSijfVtMkh/UdQOFkmO2Ph9va6r/AKXHuK26lS6CoiRJmSG+gKaGD0pPurgfmTp6mbEsplhDTdo0MIQkJSDAaOAOByU6kCUhKQlIwBwAPTXus7iOLTVrw52gHAJpS0TKdpA1utD/AEJs3/ylQv8A8e1//OqUvDwj2jc15za7T65LojUtXmKgxo6FNIX94pz2BPOOw0xOjQ1PXVFO7NE8gq2WmjlFntStf/BTb/8A56qn/wBo3/76gdY8HN/sVaSiiViiy4QcIYXJdU04pHoVAJIB/DTvrWhttS1qCUpGSo8AD30uUjxYWw5eVYjRmyzRqTFddQ+5y5U3kqCUtND7qSTnJySBngac0WK4pMXdkc1uYCBqKOjZbOLXS73B4d9yLfguSVM0ioFtXStmBPQ46nnv0HB1tdq9yb12LuVqJcVNnC3JjmJEJ7kIPq41gkBQ9R6jVV3Vck67b0qdy1FLbcqoSFSHEMjpQkn0A+Qxz699agkkYKiR8zrY+6yTw9nVEOvvp/KRds2N+aG4t1XV+j1enV6hxKxSZbcqFKaDrLzZylaT2Os4nGks8J267tIuT+retSSafPUV05Th4Zf7lsfJfoPcfPV+b+7pJ2z2udkQXEit1AmNAQe6VY+J3Hskc/iRr59VYVLDV+6t1J27vzdaWGtY+Htjw3VZeJHxAvUN2RYFkTeio46KjUGjzHBH90g/z47n07d+y07d7ZXZulcT1OtxhtXkjzJMySvpbZBzjqPJJJBwBk6hzzz0mS5IkOrdecUVrcWcqUonJJPqSdMX4QLjolG3Eq9Pqc0RZU+MhuMlS1YfUF/YCAMFQznPsTraGm+FULjTi7gN+ZSES++VAEp0K1MrwjbtsZLCaHKA/wBnNKSf9SRr9Ld8I+59UqTjNcNOocZAyH3Hg+Vn2SlH/XGma3H8Qlg7cVFFLmvvVSpHlcSndLhZH+8UThJ+XfW/2z3WtbdOgO1G3XnUPRylMqHIT0usE5xn0IODgj20ifjWKNh7VzLNPGyZCgozJkDteV0qw8G+4YrjUZVcoRgqP8SWlbmUD/6ZTkn89TFXh7uPam7aZX7ChxL0aXGebqMKuNNhvhPUCkAHGSOO5zgdjpsdKt4tV7isVqhy7cNWbojMV1Tz1NW4OlzOVF3o7AJAwT89VUuLVddM2F7wAb7jQrqaigp4zI1puFp6Zatw1Gwabu9YO3MC3bkp08SmYlJkeciqRV/CtBR1EpUD1ApOOM40wG0W5bW5liKqb8RFPqsR9cWowAon6O6k/PnBHv8AP21TVGsa9bKsq37+2Sp8+RLrMIfWdHrcjzQnrAWHEhRTghQP4hQ1X921vdLYzcWdctQi0lt68YKlvsRErSw29gAnGeHUE57kHqOrJaZtfeNrhmucuuum7TcnTiDdcMlNPZ5Btx5dCtnfibY8RHiQXbdBmRKG7AjOMpqjzRWqpLbV8ScAjASM9J7kA/LVeRq7cPh33znU+368xVm4a0NzW28pYljAJQpPooZxkdjqqkPPNPh9p5xDoJPmIUUqye5yNeLWtxxTji1LWo5KlHJJ9ydamHDuzb2JdeO1sp587pQ+qzHtALPve66i2HfND3DsiJctBf62HhhxpR+NhwfabWPQj9++pPrnf4et1Xtt9y2Y0+QRQKqtLE1BPDSicIeHzBPPyJ10PSpK0BSSCkjII7HWBxfDTQz5R+06j86LS0NUKiO53G690aNGlSMX4TZbECmyJ0pwNsMNqdcWfupSMk/oNIXQqvZG6e+Mmt3nO+jSZ86StS6gQIbMJLBSyjOQfM6ikj0HT6500viNuBy3vDlcLzLhQ9LbRBQR3/iqCT/6erVA+FjbqtO1JrctqrwGaI0t+FNhPtlS3UBIOeR04Bwc/I60mEtbDRy1TjYnQfnVKa0mSdkIFxuVs7H2j3dqGwCKPb11Qo1JrCJDL0OoLV0BlToKXmulJIKwk5B9Dx30wO1G2n9WtruQZFw1GtzZHQp+RLcJQkpGAltJJ6Uj99VRS/FEi4anccGjUeLTmKRDVOiOSnciW2y4PNQcYCCpB+H541LKjubuLc8yHU9nbZpNftwBKZMyVJDa1OcKW2gZGCkEAk55/DVdaK2W7JQGgm52HdcrqnNOyzmEkjTj9FdejX5R3FuRG3XWVMrUkKU2oglBI5BI9tfrrPpojRo1Hbrvi17JjwXrnqzVPbnSRFYU4CQpw+nA4HzPA101jnnK0XK8c4NFyotv7XmKBsBcL7lXdprr7BjMuMpCnHFr46Egn1GQT6DJ1zdSlSlpQhJUo8AJGST7DTNXLcF63Vu9uObgmyIdFt2BNVEbmtpUxDUtIbawMYUpwZA7n4+Mal/g/s+1ntv512PQo0utmaqOVupC1RkJSCAnP2c5Jz662tBKMJo3vd+o6HTqNAkFS01s7WjQa+SUZVAryY30hVCqiWv9oYjgT+vTrXHg4PcemuidwX7ulbl/PsSdrXKvaQUQ3No7/nySnHBLRx69x++lY8QN2WBd1ahzLftOrW9cDbhRPRMiJjB5B7EpB+0D645B0xoMXlqXhro9DxBBt38kJU0TImkh2o5i3gqehu1Gn1GPPhB5qTHcS804lJylaTkEfmNTvePcuo7o3jFrEiO/HixITUdtlYICV4BdV7crz+QGn+cdpdD2zNcfpbD6IVMElTaGkhSwhrqIBx3ONVltlvvZ2614G1o9jy4bi46nvMkMtOtYT3CsDjOeM6XDGzK41Ip75Li99r/JFnDwwdkZLZuFkhKUqWsJQkqUeAAMk63lHq12W8zLbojs+AZSPLecYYKXFJ/lC+nqSPfBGdM3unttbVm+KTbqs27DZgsVeqID8JoYbS4hafjSn0BCuR2yNMXfdTqdtWVIq1uWibhqDa0JRT2QEqWCrBOceg50RU+0DcseSPMHjibcbdyqiww3dmdbLyXMVUKorWpa4UtSiclRaWST7njVw+GC+ZFo73xaT9GVIi18pp7iUnBbXnKF/PByD8jq8KvvnuXRaHJqlX2DlwoLCCp6Q87hDae2Sen56T23rhk27flOueICHoU1MtKR8l5I/TI0YySTEKeSORgAtpZwOvy2toqC1tLI1zXX+Vl1VByNfLjTbzSmnUJW2sFKkKGQoHuCPUag1mbpUS87mlUWFHdYcRCYqMRxxQKZkZ0f3iMfyqylQPII1K5lfodOkmNPrNPivAdXlvyUNqwexwSDr5y+GSN2Rw1WpbI1wzA6KPbm1r+iu09UrEautUEw2kqblqiCSEfEAEBo46s9gPnpEd0d37ov5lNDqlch1qlxnUvx5IpaYboV04PAJI74IzzxqzPF/ezdQvSm2pS6xKU1FjeZOiIUQwpaiFtk+ilBPOfTOll1ufZ7DGshbUSC7jqNNvus7idWXPMbToEaNGjWoShGuh3hrvpy9tjYKZr/AJtRpKvq+SVHKlBIHlqP4oI/Q6546ZrwZXCuLuFXracc/hToSZKE5++2rB/9Kv20g9o6YTUZfxbr6plhcpZOG8DonU0a8/LRr5vdapLp4ypZZ2VpkUKID1VQVfMJbWf+usvYrZmpUrZKXSL2qkxyJXAl80iPIU2iOgjP20EK6lDHUAcY41i+MmGp/Y6ny0p6vIqreT7BTax/zxq8LPnQ6lYVGmwJLUmM7CZKHWldSVDoA7/iCNPX1D48NjYzi43+VrJc2Jr6txdwAVKX14TbMrVKYbsl4WxKa6w4rC30SQcYSvKsgAj099a6k7NQth6ONwZlz3HW4tHR9Kk0eEQ2ytZASpwJ6h1BOSrB5OBpl+NYdVpsSsUSXSpzfmRpbK2HUe6VAg/sdDMxapLRFI8lnHnbjrurTRRA52tsVXl27iyaXbVq7gUSQxJtGS+2KoSjK247w6UPBWfh6FkdQ/H21YNLrNJrcMy6PU4lQYCiguxXUupCh3GUnGdK1IG72yO3VxWXBtGPcluRlrkQqzNKVsR4yhlSVtE/EQecHjOe+dafwh7iNRbxrFlVJbbX1uszogSAhHnAfGhKRwMpwQB/LoyTCc1M+aIghu1uI315EKllbaVsb9CfI9O9OXqqvELRLWq2xNalXM21mAwuRCfUvoW2/j4Qg+6jxj1Gozbm/L9zeKyfYsAwzbUaM8hMkj41PNY6lhecdOSUgfLOqQ8XLNfhbvx2ZtwS5tLmRRKiQnF4RFIPSpISOO4znvzrnDsMl98jY85TYO+XqvaqrZ2DnNFxsqXlXnds633KFNuKoSKc64HXIrjxKFrHZR9/z1evh122uC4Leeumyt13bdqDb5YmU9uJ5wAHKStJWAoEdsj3Gq3ibQ1Ws7TW7dFufSqpVKxNkRRS2mx8KWklRUFZ54T21u7E2n3lpG5tHp8JNUtGVUULUiopV8KUIGVdQSecZHwnnntrX1ssMkD44pA0i97gcN9D3bpHTse2RrntJHr1TT21O8QlO3FRRrmpNv1q3fN6VVthYjOeX/P5YJ+L/Dj89RDxhxbb/qrp0yY3HFdE9tEJzADqkc+YPcpxj5Zxqtmrh8W0yTVKXT5NWlppr6ozzzcaOCVAZwlRGVEpIOASedVpMsnee/2xdNSpNcrKVdaRLlLz0lC+hSQFH4cK4xgc6SUmGhtQ2d8jGhv+J37+V0fNVExGNrHG/Pgugb9UZou1S6xIj/SWodL+kLZGP4gS11FPPHONLcnxkW3DjLXSdtnmXlJ4H0httJ/EpTnUGuK4/FPTLIdZuBqqM0d4fVriDCYJIX/DCMJT1DOcA+udQyn7A7nPXHSKVUralUxqoviOmU90rQz8PUSsJORhIJweeNe0WEUjGudVvabnSzvHkpUVsziBC0jvC3ULdC4d1PFJZtarvksIZqbDUWGxny2EeYCQM8kk9ydO9f6b2XY0lO3rkBuvdaPJVOx5XT1fFnIPppEpu1tesWJW6smRVGrioNZjxYRiRwpt3zD8DgVklKjwUp786kVTqXitov0H6zqF1MfT30RWMrQcur+yg4+yT6ZxqyvoYql8Zp3tDWiwB48fmNVxTVD4WuErSSeI8FadzWr4rLttOdbdZmWg5AnN+U8ltaUKKc54ITx20nM+E/TarKp0np8+M8thzpOR1JUUnB9RkavGrVbxV0OnMzqpPuyOy9ITFQepKiXVHpSnpGSMngZ76j9L2Nv6oblUem3vTZ9GYrcxbaqkpKHcOlKlkHCsdRweDjTDDnila4yvZl3GXpv3oapaZiMjXX6qO2LufcNk3fb9XZeVKj0ZTiW4qsDqZcOXGurvg9wDwDzq+d1aJafiAtf+tG0q4209RqW6KhTFRvMlkp+NCCkHtkqHVyMcjSs1OIKfW5kBKy4I0hxkLIx1dKinP7azLcueuWjcDNbt6ovQZjXZxs8KHqlSeykn1B40ZU0Ake2ogOV48CDwPqqYqksaYpNWlbtibT7yYYN33LJgSoEVqDEcZpipIcaRnp81aVA/DnGcE4x7ais2MmJPdYbfEhpCylD6UKQHAPvAKAIH466N7J0yA7tLTLjct2hUyoVllMuSmlxktNryT05HPOP3J1tdxdrLT3KthVKrsBKXUAmNNYSEvR1+6T6j3B4OkbfaVkMxjcwhoNtxp3C33TA4U58YeHarmRo1O772fv7btr6ZcdBeYp63S01MQtDiFcnp6iknpJAzg6gmtXDMyZueM3HRJnscw5XCxRq5PC3JXH8TVGSnOHmJDSvwLZP/AE1Term8LMRUnxMUhYBwxGkvE+wDeP8A9tC4pb3SW/8AiforqP8Avs7wug47aNejto18oWzVYeIS3XLl8O1xxGWy4/HZE1oAc5aUFn9gdIRR9yL9t+gCi0K76vTqcFlxMeNIKEgq74x2zrqDIYakxHYz6A406goWg9lJIwR+muYu59mSLA3WrFsPIUlph8rjKI4Wwr4myPyOPxB1svZeWORr6aQA8RfwKRYuxzS2Vp6JvPCbd8i5ds6pFq1dn1OrRZ5U6Jr3mFDa0joKSeek4V+emD0o/groaM3Tcinh1ZZgpaCuQOVlRH6AfgdMtfl1MWTtvWbrkNF1FOjKfDYOOtQ4Sn8yRpJjEAFe+OLiR4myPoZD7s1z0pviW32NxvTttrejus0+NI8uoS3MpVIWg/3aR6IB7k98e2lugT5lLqbFQp8hyPJYWFtutKKVJPyI7eumJuvbKiRvC1O3KvuV5F41yYKnHcRySpw5THCfYpJUfbj20tutxg7YBAYoRoDY9TxPVZ6uMhkD3nU6joFau3U83NvHWZrcZiiNVCmSWPMhowzTytCUocPqEhYTlXurOoHc1y3DdVxPVS5qtIqU7PQp15ecAHGEjsB8hr5tm5KnadzR63Slo85rKVtODqbfbUMLbWn7yVDII1aVlObFJnXXcNbdeZUYq/qeiTWi4hDjjRyOpIPV0LJSknHGD31bIBTPMuQkWAFhc/m3guWf1Whma2pupZtPuhZFt2BZECr11EWVTZtRdko8tZLQdYWls5A9VEDjWBt1ujbFGtbb9mu19wSqbckuZOCwtammHG1BKyfUEqHAzqrrqpW29LqVMYtq4apW4ziAqc8htLamlYGUNpUB1d/tH8NZ142HatMtSDcNoXvHqiHW8y6XUOiNPiLzjBaBPUB645/LQTqKmebuzDOeX/rppud+ivFRK0aW/T/Horsou4lgRLdhUNF90GPJoVakTUVCbT330yW3VlxLjASpPxjq6SFe3tqP3LvBQKvSbH+jXEtK49yv1CqtNNLjjyS91JWtsEjkZPTk4ydLhnRq9uCwtdmJJ8OvTqq3V7yLWTNU/dWx3b33QdrVzy/qus1WC9AWyXOpbLboKy36owAPY+2pLUN19tYMZ1qJdFIcH9JYlTSKdGkBao6VDqU645kuO45Py0pdLpk2tVqJSKcyp6XMeSwy2kZKlqOBqx98tqXNq7ygQ2C45TpsJtxp5XOXUpCXU5/zcj5KGhpcMpRM2JzyCRoNOAA5dFayrmLC8NFh97qz4e6Fg2nWrkmJuNmuolXdFrTKY7S8qY5K8dQ+0jP5kcayqTuDtzZtVrUwbjLuVNyV6JNDQYdApzKHw4pbnV94DjCfYaVTRq84JE693HW19tbWtw6cFWMQeOA0TM2xupY5uK/1XNc80QarccWZDW0pwLUwh3JUgjlAA6e2DgamEbdzbKmKhxjddEKWLlTUj9WxH0oDHQsdSlryXHPiHUffSbaM68kwKGQ3Lj5crcl6zEZGjYLOrchmXc9SlR19bT0t5xCvdKlkg/odYOjRp00WACAJubpwPC3vXHdg03aisRHxKbDiadLb+JK0DKyhY+7gZwe2muByNIx4PaD9Yb0z62tOUUunqKT/AI3VBI/YK00e6W7tt7Y2lIqMt9ibUkqDTFMaeT5rjhGR1DulIHJJHbXznG6RprzFTt1Nr95Wow+cimzynQfRVT4vr6pEKxGLALbzlUnrbmghOENtIUeSfUkjAA0lepXuFuFcO5d4LuG43Wi6E+UyyynpbYbySEJ9T37nk6imtrhND7nTNiO+570hrajt5S8bcEaaDwYW6uRedw3Q42S1EiohtqI++4rqOP8AhSP10r/rwM/Ia6M+HqxF2HsfTYktny6jP/t8sEcpUsDpSf8AKnpH66B9pKoQ0hZxdp6q/Coc84dwCtTB0a90a+crVI0v/ig2lcvaykXXQ4xdrlHQoqbQMqkx+6kj3Un7Q/MaYDXhAI0RSVL6WVs0e4VU0LZmFjuK5ubI7oP7W7ms1R8uro8sfR6iwjklvPCwP5knn9Rq2/EH4hbXvbbNu1LJlynhLkBU5x1hTWGkchIz3yrH6a+vEX4eJEKbLv2xIBdhuEu1GmsJyplXdTraR3Se5SO3ccaVjX0Cngo8SkZXN/cOHXqszLJPStNOdj+aLe1i8bjr1sUa3qpUnJFPo7am4bKuyAo5OfcjsD6DjWi0aNPGMawWaLBL3OLtSjTCbB+HuqXfWol0XnSPLtQtqWhp9ZQuaSnCSkDkIBOerjOONL3px9vvE9t7aextBpVUFUfq8CKIrsRiPkko4CgskJ6SMaU41JVNhDaVty7TTcBG0DITJeY2AU6rPhe21qNzUerU2G5SG6e42pyFFwWZSUq6sLzzk+qs9tLt4ptt5Fqbru3TEjj6orqvOStA4akAfGg+2ftD8T7avCyvFvZdzXOKTW6ZItxtzq8qZKfStrI7BZAHST79tQbxBX41u7dFD2s24UK2fP8ApUh6MseW4sJOEpWeMJT1Eq7ZI1nsNdiEFW0VF8oBvfYDfdM6oU0kJMVr34c0qGjUkvaqUqpXP0Ue1o9uxobSYn0RtfmLUtHCluLwOpZOecDVl7D7CVHcmrNV6vsvQ7WYWCpZHSqaQfsN/wCH3V+Q51rpq2OCHt5tB+aJLHA6STs2aqf+EzaVx6d/WdXYpSy2FNUltxP21dlPY9hylJ/E6vjezbJjc/a6TSGwhFUjH6TT3lfddA+yT/KofCfyPpqwIMKJTqcxBgx248ZhsNtMtp6UoSBgAD21ka+bVWJyz1XvQNiNug/N1qoaRkcPYnUcVyZnQpdNqcinz47kaVHcU08y4MKQoHBB1j6eLxE+H/8Apu05eVnx0puFpH9piJwBPSB3H+8A7e/bSQyI78SW5FlMuMvtKKHGnElKkKHcEHsdfQsMxKOuiD278RyWYq6V1O/KduBX56NGjTJCo0aNGoomx8LtSh2nsTf15sxxPnQ1+Y5DQrpWUNtdSRn0BJUfyOlqvG7KnfN8VC6qx5X0yc51rDSelKQBhKR8gABr86DdVxWwZYoVXkwkTGSxJbbV8D6CCClaTwRgnWnHAA9tLqahEVTLUO1LrW6DkipajPEyMbBGjRqw9ptorh3VuhMSA2uLSWVD6bUlJ+BlP8qf5ln0H5nRk07IGGSQ2AVEcbpHBrRcqW+GzaZ2/twm6/VYxNv0d1LrpWn4ZDw5Q0PcdlK+WB66f0DHGtHadrUSybQhW5QYqY0KKjpQPvLPqpR9VE8k63gOTr5jiuIurp8//UaAdFrqKlFPHl48V7o0aNLEWjRo0aii8IBHI0vG7nhboN4vP16zHGaHWV5W4wU4jSVe5A+wo+44+WmI0aJpauWlf2kLrFVTQMmbleLrlxeO3l5WFUVRLqoMqDg4S+U9TLnzS4PhOox6Z11mmQYdRhriT4jEqOsYWy+2FoV+IPGqpuPwz7RXE6p7+jppbyuS5THlMDP+XlP7a1tL7VsItUMseYSSbBnXvE7xXO/Rp0pngttFxwmBeFbjpzwl1pp3H54Gvyj+Cu10OZlXrWHUZ7Nx20H9TnTL/klDb9x8ChfhVRy80mWpjttL3Dh3aXNtGZy6s62WCuHHDqkoJGRkghPYc8adCgeFTaSiuIdlUybWXE+tQklST/wp6Rq3KPQKLb9PTBodKh06Mns1FZS2n9hzpdWe1EBaWRR5r89kTBhEgIc91u5LHtf4TiJ6Lj3VkplyFr876pZX1JKickvOD7XP3U8fPTTxYkaFDaiQ47TDDSQhtppISlCR2AA7DX7aNZSsrpqx2aU9w4BOoKaOAWYEaNGjQavRqoN2/D7am57a6k3ikXAE4TUGEZDvsHU/eHz7jVv6NXU9RJTvEkRsVXLE2VuV4uFzQv7Zm/8AbmSv69orjsEH4KjDBdYUPmRyn8FY1ABz25/DXWtxpt1tTbqErQoYUlQyCPmNVrdHh/2oux1b86040WSs5Minkxlk/wDDwfzGtbSe1elqlnzHoks2Da3id4rm9o07FQ8GNjvuqVTbnrsMHshwNvAfsDrBa8FNuBYL181VafUIitpP65Omo9pKEi+Y+BQRwqo5eaTXWTT6dUKtUG4FLgyZspw4QxHbLi1H8Bp6qJ4Rtq6Y4lyoirVhSTnplSehB/FKANW7bll2paMT6NbVv0+loxgmMyEqV+Ku5/M6DqPaqBotC0k9dAr4sGkP9w2Sj7X+EqvVl5mq7iuLo8DIV9WtKBkuj2URw2P1P4acKgW9RrWt9ii0CnMQIEdPS2yynAHzPufcnnW00ayVfiU9a68p05cE7p6SOnFmDXmllvp+rVmtVGouplTpTEqewYmQW6e0wppLKignhJC/MUpPxkK4PGrh2vmS37fqcB+pKqTFNqTsKLMWorLjSUoOOs/b6VKUjq9ekZ5zrZ1mwbYrlWXU5sFxEtxHlOvRZDkdTyP5XPLUOofjrd0yl0+i0limUqGzEhsJ6GmGU9KUD5DUnqmSQiMDZeRQua8uJWXo0aNAIpGjRo1FEaNGjUURozqmL3q1VjeL7bulR6lLZgSYUtT8Vt1SWnSAcFSc4OPnqA0XdmsWLN3dr9QTNrzUC52YUWE9LIDSXFLGEZyEjgcDTFmGySMDmG5IBt3uyoV1W1hs7n9rppdGlwufeSo1zancCFXrbqdu1K31RvMbp1SCXSh1aSnpeCfhPvgHIOt/V9+UWsLpp863nFu2/S4c6OVSsqnJe6Ejnp+EgqGTz668+GT20Gvy6eoU98j56f8A30V4aNUFdHiLnUCrVFiPZjciPRYsWTV1u1BLS2i8lKuhpBGXCnq5PyOty9vjKc3iNj0iyp1SaSxGmOT2HMhlh1AWpa044wCAOeSdc/Dai18vC+46eoXvvcV7XVyaM6omy9+KtfdRDQseTGos1uUlmoxZYeXGU0k8PpA/hFWOM/vqBwdwrvbtvZ9y2TWHYlUqshuQmdUw67LId6fJcWU8pAyoH8tWtwqa5a6wPf0J+y5NbHa41/B6pstGqRe3+cZamxDax+to10IttML6V9sq5D2engdIzjGptufuD/V5acSoM0pVUqE+c1TocNLgbDjrhwMqPYcaGdRTNc1hbq7ZWiojILgdApxo0rm528l21fYy4WYVJkW7XaVWmqTUzFmglkKOQW3AAT1Y6eO3fVobg16tWd4T6jW4br8erQ6O0EuOu+a424oIQVFf3lDqJz6nnVrsOkbkzEXcbfTXzVYqmHNbYC6tPOjSw2FSnKBftiTKVu0qRPqUJt+uUKtVRTjsnzmgtJaaIODySPw76mdK38VU4tvuptjyzV7lft4Ays+V5f8A4v2ec+3769lw54NozmHhz59xUZVtIu7Tz5equvRqkqfv85PbpMVNrFNVnXK7bzkP6V/c+Xyp3PTyOk5xjXwxvxWG9zKRb9bsN2lQavUl06I4/MSJfBwHVMYyGyex+eufh1Rr+nzHBe+9xc1eGjVBNeIupqu5mG5Ya0UdVxKt1dS+mpP8bOAQjGe3J/56zK5vzWLfv1mm1Sw3YlGfq6aQxKkTEtyXyVdPnIYIyW8/ezjXvwyovbLra+4U98ite/krx0a8HbXugESjRo0aiiNGjRqKI0aNGoojRo0aiipvdi0r3c3WtHcayaTFrL9EQ8w/TXpAYU4hwd0qPGeT+2q7kbLbi1bai73ptMgx7huW4o9WVT0SgUsNIWSQV9ifiPGrv3F3Po+3aaZHl06o1WpVV0swadTmwt15QGTjJ4AyNR5HiAs87VS74dgVZtqFOTTZdPUyPpLD5OAkpzj17506p56tsTOzZcaAHnrcDfa6XyxwF7szvl8vRQq7Nor3qze6whQYy/6RJgCndUhI8zyunr6v5ex799fW6Gyl0XZuPatSpDMf6vMSLCrhU8EnoZdSsYH3vUcamlL3/tKofXbMmkV+lTqRT1VR2FUYfkuusJGSpsE89xrOsfeOm37VIcel2jdUWLLaU61UZkHojFIGf7wEjnsNde8V0X68lsv3AHPkLrzs6d/6Q7f1/lVXuTsxd9R3Vuer0WzKBcDNdRG+iT6k6n/5WpACXMtq+2CB6fLVgWlt/c1D3/uS5nWordOl0OJAivoUMF1pCQf4fcJBHGt5uFu1SLCrdNoJo1WrdZqLa3mKfTGQtwtp+0s59OD+h1jwt8bGl7f0m71OzWYdSnilttLYy43IzgoWAeMH11W6eskhaMn6SLd+3X/X6roRwMkJzajX88VV1nbXbow94UXBUKJTqKlUeW1WJVOlpDFYUsKDShHHCDkjJPtnX6U/afcSjbebXMx6RCk1K2ay9MmxVS0pHlrWcEK7HjnTK+Y0M5WgY4PI41Hb5vWkWDZcy5awl52LECVONRgFOEKUEghJI9Trn4lPK8BrRc2FvkRz6/RdGkjY0kn809FQDtssT/8AtCjHhSGnoDKEV6Wy2erypCGi2Or2Vkg/nq1N7bMuC7bUor9sR2ZdSo1Yj1RER50NB8NnJT1HgHU4p8O32phrsSBCizakhC3JAbSh54YBAUrurHGtot5lsEuOtpA79SgNVS173SRvaP2ADXpuumU7Q1zSf3G6WKp7RbjXBtpe7smjQ4VYuO4o9Ubpv0xKwy02rJ6nOxPJ/TV17jWdKvXZCs2cw6hmVNghltSz8IcT0qAJ9spxnWzfvWgx9zIthuOuisSYSp7aA2egtJUUnKvQ5HbWq3E3Oo23UemomwahU6hVHixBp1Pb8x59Q5OB6Dka6dUVM0jAG6g3Hl5aLwRRMa6502P581Tdv7ebqVLcXb6r3DZtGo7FrdESRJYlIcemIS30BwkclICUgJJzydYdv7S7owbjt6nS6BARSaPdz9bVPTOSVOtOn0bxkYA/Hntqz4W/9ny7JYuFcCqsKVV26G/BcZAfjSVnACxnt89WqHmVNKWlxBSnIKgoYGO/Or5q+pi0ewDhsevXqVXHTQv/AGuJ4/ngletS2G5Xj6r4hS2ZNLphdq6kNKCksynkJbIV7LCurj5axKHs1uUxuRRKrVrcgOuwbmVU5lfXPDj8yOVfAkJPKUoHp8+3Gmep9LoUCTLqNNgwI7s1zzJEhhtKVPq91qH2j+OsW6Lroto2dULnq76hT4COt9TKfMUBkDgDuckca5+KSucBG3cBvXlw53XvubALuPElUJ/U7fX0Flo0+LlO4Cq+R9JT/wBzwfi/zf4e+tLW9mdy6juJPqMi3KfPcVdDNVRXnqgC6YaXMpYQg/ZAHJHHbGmkhVSFOpMSpNPJEeU2l1pThCSQoAjv64OsouNJ4UpI4zydcjFp2OvYX+fqvTRRuG6+h217o0aUo5GjRo1FEaNGjUURo0aNRRGjRo1FFRm/8K36zcll0N6p1OiXTIlOLoVYioBajupAyHSSCEnjtk8ap25bnqFd8Nt20ar0ylxq/R7liRp9QpzYS3PdLhw6rp4UrKTk+umxvGxLUv2lNU66qO1UGWXPNaKlFK2ldspUkgjWrY2g27j2Mq0GrZjJo6pCZa4/UrLjqTkLUrPUSPmdOqXEYoomNcCS0g+d9PTnql81K973EEWI+35qqjr+19zQLTvXci+bqiVmqrtd+nxW4UQx2mWvLzkgk5P/ALnW38OVOuhiw7cnTdwI02ju0zDFADDaVxyTx8YPUcYPf31d1To1OrNvSqHUoyX4Epgx3mCSAtsjBTkc9tRC2Nlts7NuRqv23a0eBUWUqQh9Di1FIUMEYKiO2q3YiJYHRybnbQWta1unyXYpSyQOZt3n8KrzeyBTq1vJbFModbn29fzMN6TSqnhP0VbYyVMuqJyMkHsD35znVUXJVqffOwtqzajb9Ppk6HeApkz6u/hMPKV/euAJOMqwMn3HB01l6bbWZuA3FTddEanKiklh3qU243nuApJBwfbWM7tNt5IsGNZTtrwzRIzofaiAqAS4Pv8AUDkq5POdXU2JRRRxgg3b5b3t47HZVy0j3ucRax/hLNfsxcZneCKzNdR5VyUhDCA8cpQCB8POcY9ta/diDDrN07v1Orqccm0hmlt00qeUny0rKQoBOcKBHpg++mdquyW2NauCRWqnaseRNkJbDrhcWOrowEnAVjICQM9+NfpcWzO2t13A7Wq/a8eZOeaSy64XFp60px05CSASAAM99XxYvAwtNj5f69eOU+KrfRSOBFx+X9UsO6ECpXBujdyVLp4apFCpy486o1FyMmlhTaCXWkpz1EqJB49dZV+Uhu5LrvCRWpr8t2m2JCnsrYkLDapASkebjI6vU8j10y9x7PbdXbVo9Sr1ssSpTDSGA51rR1to+yhfSR1gY9dZ83bizKhPqc2VQmFvVOAmmS1BSk+bGT9lvAOABgdtctxiNoZYHQW+nXjYr00LyXXO/wDPqqDtKlQJvid22qU4LdlO2UzNU6t5WVvpBQlXfn4fT176l27DrMXxUbSSZa0tRg9KR5jhwkLKMJGT65I1Zv8AVrZP13Qqv9QsCdQWRHpr4UrqjtgEBI55Aye+e+si8bDtS/aS1Trro7NQYZc81rqJSppXulQII0K6vjdM15vYNLfG+3irhTODC0WvcH6Jdd161Y12WS/FtOjGAGb4iQ6o+2yloS3yohTiVJPxcE/F31oJTNAt22t0bYkmtGkMXbFiwabT5ZQp5agSGVOLz0tqP2j3OBpl420m3sS0YdssW3HRTIkxNQaZC1f94SchwqzlSs++vqpbUWBV4lajT7dYebrUpM2flawXXk/Zczn4SPljV8eJwsaIxmyg/PcH7fZVupJHHNpf+ClFX9ZUvaHdOhPJRSmoNw01CIUGWtxmH1LIWhtZOSMAZPuNbm5KFR6dbm99v0xTq6TTWIE6I19IW4lt8hOV5yck9RznPfV3XxsLQ5W1tTtqwKZApMioy4kiSp9xwodDK8/EfiOcE/jnnUupG0W31GtarW/DtuMmDWMfWDKlLV5+BwCScgD0APGiXYtCBnbe5I07smu/Q23VTaKS+U8vX1CWC9KGuoXZSLcgxYUmlU6x2pbCKhUnI7UMqyVyEqTkrWknOOf21u6XQHb23d2zoVcuSZIZXaSZEiTTpSgmWWnCU/ER8SThOcjJxq+6nsjtjWKTS6bPtdlcelsmNFCXXEqQ0TktlQVlSck8HOt/GsS04dy0+4IlGYYqFOh/V8R1BI8lj/ZgZxj8tUPxePIA0G4B4cTx3+fqrG0Ls1ztopEBhIGvdGjWfTNGjRo1FEaNGjUUX//Z" alt="SPE International logo"><span>University of Guyana<small>Society of Petroleum Engineers, Student Chapter</small></span></div>
+  <div class="updated">New searches every 3 days<br>Links checked twice a day<br><span id="updated"></span></div>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+  <a href="#jobs">Find opportunities</a><a href="#cv">Match my CV</a><a href="#alerts">Get email alerts</a>
+</div></nav>
+
+<main class="wrap">
+<section id="view-jobs">
+  <div class="hero"><h1>Find STEM internships and jobs in Guyana</h1>
+  <p>Full-time jobs, internships and part-time work you can do while you study. Pick a role, then apply on the employer’s own website.</p></div>
+  <div class="panel">
+    <span class="lbl">1. What are you looking for?</span>
+    <div class="row seg" id="typeSeg"><button type="button" data-f="all" aria-pressed="true">Everything</button><button type="button" data-f="Internship" aria-pressed="false">Internships</button><button type="button" data-f="Part-time" aria-pressed="false">Part-time</button><button type="button" data-f="Full-time" aria-pressed="false">Full-time</button><button type="button" data-f="Saved" aria-pressed="false" id="savedBtn">Saved (0)</button></div>
+    <span class="lbl" style="margin-top:14px">2. Which area?</span>
+    <div class="chips" id="fieldChips"></div>
+    <label class="lbl" for="q" style="margin-top:14px">3. Or search by word</label>
+    <input id="q" type="search" placeholder="Try: tutor, lab, accountant, Python, drilling">
+    <label class="opts" style="margin:12px 0 0"><input type="checkbox" id="vOnly"> Show only listings verified by the chapter</label>
+  </div>
+  <details class="safe" open><summary>Stay safe when applying</summary><ul><li>Never pay money to apply or to “secure” a job.</li><li>Apply only on the employer’s official page and check the web address.</li><li>Be careful with listings that ask for your ID or bank details early.</li><li>Use “Report a problem” on any listing that looks wrong.</li></ul></details>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="list" id="log"></ul>
+  <div class="partners panel" style="margin-top:22px"><h3>Employer career pages</h3><ul id="partners"></ul></div>
+</section>
+
+<section id="view-cv" hidden>
+  <div class="hero"><h1>See which roles fit your CV</h1>
+  <p>Upload your CV or paste it in. You’ll get the best matching listings and a checklist of ways to make it stronger. Your CV stays on your device and is never uploaded anywhere.</p></div>
+  <div class="panel">
+    <label class="lbl" for="cvFile">Upload a PDF, Word (.docx) or text file</label>
+    <input class="file" id="cvFile" type="file" accept=".pdf,.docx,.txt">
+    <label class="lbl" for="cvText" style="margin-top:10px">Or paste your CV text here</label>
+    <textarea id="cvText" rows="7" placeholder="Paste your CV text"></textarea>
+    <p class="row" style="margin-top:12px"><button class="go" type="button" id="cvGo">Analyse my CV</button></p>
+    <p class="msg" id="cvMsg" aria-live="polite"></p>
+  </div>
+  <div id="cvOut" aria-live="polite"></div>
+</section>
+
+<section id="view-alerts" hidden>
+  <div class="hero"><h1>Get an email when a role you want opens</h1>
+  <p>Tell us what you’re interested in. When a matching internship or job appears, you’ll get an email with the link to apply. You can unsubscribe at any time.</p></div>
+  <form class="panel" id="alertForm" novalidate>
+    <label class="lbl" for="email">Your email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com" style="margin-bottom:14px">
+    <span class="lbl">I want to hear about</span>
+    <div class="opts" id="aTypes"><label><input type="checkbox" value="Internship" checked> Internships</label><label><input type="checkbox" value="Part-time" checked> Part-time</label><label><input type="checkbox" value="Full-time" checked> Full-time jobs</label></div>    <span class="lbl">In these areas</span>
+    <div class="opts" id="aFields"></div>
+    <label class="lbl" for="kw">Extra keywords (optional)</label>
+    <input id="kw" type="text" placeholder="Example: reservoir, SAP, audit" style="margin-bottom:14px">
+    <button class="go" type="submit">Sign me up</button>
+    <p class="msg" id="aMsg" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+
+<footer><div class="wrap">Run by the UG SPE Student Chapter. Check details and deadlines on the employer’s own site before applying. Listings shown here are samples, not real openings, until the live feed is connected.</div></footer>
+
+<script type="application/json" id="jobs-data">[
+ {
+  "title": "Maths and Physics Tutor",
+  "company": "University of Guyana, Faculty of Natural Sciences",
+  "type": "Part-time",
+  "field": "Education & Tutoring",
+  "location": "Georgetown",
+  "posted": "2026-12-18",
+  "desc": "Tutor first-year students in maths and physics. Good for students with strong grades who enjoy explaining ideas.",
+  "url": "https://uog.edu.gy",
+  "schedule": "6 to 8 hours a week, flexible around classes"
+ },
+ {
+  "title": "Petroleum Engineering Intern",
+  "company": "ExxonMobil Guyana",
+  "type": "Internship",
+  "field": "Engineering",
+  "location": "Georgetown",
+  "posted": "2026-12-17",
+  "desc": "Support reservoir and production teams with data analysis and field studies. Open to final-year students.",
+  "url": "https://corporate.exxonmobil.com/locations/guyana",
+  "verified": true,
+  "closes": "2027-01-15"
+ },
+ {
+  "title": "IT Support Assistant",
+  "company": "GTT",
+  "type": "Part-time",
+  "field": "IT & Data",
+  "location": "Georgetown",
+  "posted": "2026-12-17",
+  "desc": "Help staff and customers with devices, accounts and basic network problems. Training provided.",
+  "url": "https://gtt.co.gy",
+  "schedule": "15 hours a week, evenings and weekends"
+ },
+ {
+  "title": "Supply Chain Analyst Intern",
+  "company": "SLB",
+  "type": "Internship",
+  "field": "Procurement & Supply Chain",
+  "location": "Georgetown",
+  "posted": "2026-12-16",
+  "desc": "Track inventory and shipments for field operations and help improve delivery times to offshore bases.",
+  "url": "https://www.slb.com/careers",
+  "verified": true,
+  "closes": "2027-01-31"
+ },
+ {
+  "title": "Laboratory Assistant",
+  "company": "Guyana Geology and Mines Commission",
+  "type": "Part-time",
+  "field": "Science & Lab",
+  "location": "Georgetown",
+  "posted": "2026-12-16",
+  "desc": "Prepare samples, keep lab records and help technicians run routine tests.",
+  "url": "https://ggmc.gov.gy",
+  "schedule": "Two or three days a week"
+ },
+ {
+  "title": "Junior Accountant",
+  "company": "Baker Hughes",
+  "type": "Full-time",
+  "field": "Finance & Accounting",
+  "location": "Georgetown",
+  "posted": "2026-12-15",
+  "desc": "Handle accounts payable, month-end reporting and reconciliations for the Guyana business unit.",
+  "url": "https://careers.bakerhughes.com"
+ },
+ {
+  "title": "Environmental Science Intern",
+  "company": "Environmental Protection Agency",
+  "type": "Internship",
+  "field": "Science & Lab",
+  "location": "Georgetown",
+  "posted": "2026-12-15",
+  "desc": "Assist with field sampling, data entry and monitoring reports for environmental projects.",
+  "url": "https://epaguyana.org"
+ },
+ {
+  "title": "Procurement Officer",
+  "company": "MODEC",
+  "type": "Full-time",
+  "field": "Procurement & Supply Chain",
+  "location": "Georgetown",
+  "posted": "2026-12-14",
+  "desc": "Source materials and services for FPSO operations, manage vendor quotes and support contract administration.",
+  "url": "https://modec.com/careers/"
+ },
+ {
+  "title": "Software Developer Intern",
+  "company": "Republic Bank Guyana",
+  "type": "Internship",
+  "field": "IT & Data",
+  "location": "Georgetown",
+  "posted": "2026-12-14",
+  "desc": "Work with the digital team on small features, testing and documentation for banking apps.",
+  "url": "https://republicguyana.com"
+ },
+ {
+  "title": "Marine Logistics Coordinator",
+  "company": "Stena Drilling",
+  "type": "Full-time",
+  "field": "Operations & Logistics",
+  "location": "Georgetown",
+  "posted": "2026-12-13",
+  "desc": "Coordinate crew changes, vessel schedules and cargo movements between shore base and offshore units.",
+  "url": "https://www.stena-drilling.com"
+ },
+ {
+  "title": "Electrical Engineering Trainee",
+  "company": "Guyana Power and Light",
+  "type": "Full-time",
+  "field": "Engineering",
+  "location": "Georgetown",
+  "posted": "2026-12-13",
+  "desc": "Learn distribution and maintenance work with senior engineers across the grid.",
+  "url": "https://gplinc.com"
+ },
+ {
+  "title": "Production Operations Engineer",
+  "company": "Hess Guyana Exploration",
+  "type": "Full-time",
+  "field": "Engineering",
+  "location": "Georgetown",
+  "posted": "2026-12-12",
+  "desc": "Monitor production performance and support optimisation work with offshore teams.",
+  "url": "https://www.hess.com/careers"
+ },
+ {
+  "title": "Weekend Inventory Assistant",
+  "company": "Demerara Distillers",
+  "type": "Part-time",
+  "field": "Procurement & Supply Chain",
+  "location": "Georgetown",
+  "posted": "2026-12-12",
+  "desc": "Count stock, update records and help receive deliveries at the warehouse.",
+  "url": "https://demdist.com",
+  "schedule": "Saturdays and Sundays, 8 hours a day"
+ },
+ {
+  "title": "HSE Graduate Trainee",
+  "company": "Halliburton",
+  "type": "Full-time",
+  "field": "HSE",
+  "location": "Georgetown",
+  "posted": "2026-12-11",
+  "desc": "Entry-level role covering audits, incident reporting and site inductions.",
+  "url": "https://www.halliburton.com/en/about-us/careers"
+ },
+ {
+  "title": "Finance Intern",
+  "company": "Guyana Energy Agency",
+  "type": "Internship",
+  "field": "Finance & Accounting",
+  "location": "Georgetown",
+  "posted": "2026-12-10",
+  "desc": "Assist with budgeting, project cost tracking and financial reporting for energy programmes.",
+  "url": "https://gea.gov.gy"
+ },
+ {
+  "title": "Data Analyst Trainee",
+  "company": "TechnipFMC",
+  "type": "Full-time",
+  "field": "IT & Data",
+  "location": "Georgetown",
+  "posted": "2026-12-09",
+  "desc": "Build dashboards for subsea project schedules, costs and equipment status.",
+  "url": "https://www.technipfmc.com/en/careers/"
+ },
+ {
+  "title": "Warehouse and Inventory Intern",
+  "company": "Saipem",
+  "type": "Internship",
+  "field": "Procurement & Supply Chain",
+  "location": "Georgetown",
+  "posted": "2026-12-08",
+  "desc": "Help manage stock records, receiving and dispatch at the logistics base.",
+  "url": "https://www.saipem.com/en/careers"
+ }
+]</script>
+<script>
+(function(){
+var FIELDS={
+ 'Engineering':['reservoir','drilling','petrel','eclipse','matlab','autocad','thermodynamics','fluid mechanics','production','wellbore','pipeline','simulation','completion','facilities','process','mechanical','chemical','petroleum','geology','piping','subsea'],
+ 'Finance & Accounting':['accounting','finance','audit','budget','budgeting','excel','acca','payable','receivable','reconciliation','tax','payroll','financial','quickbooks','reporting','cost'],
+ 'Procurement & Supply Chain':['procurement','supply chain','logistics','inventory','vendor','supplier','sap','purchasing','warehouse','contract','tender','sourcing','shipping','customs','stock'],
+ 'HSE':['safety','hse','nebosh','risk','incident','environment','compliance','inspection','iosh','first aid','huet','iwcf','emergency','audit'],
+ 'Operations & Logistics':['operations','coordinator','schedule','dispatch','marine','fleet','crew','transport','planning','maintenance','offshore','vessel'],
+ 'IT & Data':['python','sql','power bi','tableau','data','excel','dashboard','programming','javascript','automation','analytics','database','cybersecurity','network','software','web'],
+
+ 'Science & Lab':['chemistry','laboratory','lab','geology','geoscience','biology','environmental','sampling','research','physics','microbiology','testing','analysis'],
+ 'Education & Tutoring':['tutor','tutoring','teaching','mathematics','maths','physics','chemistry','lesson','mentoring','students']
+};
+var TIPS={
+ 'Engineering':['Name the software you’ve used (Petrel, MATLAB, AutoCAD) and what you did with it.','List course projects or your final-year project with the problem, method and result.','Add safety certificates such as HUET or first aid if you have them.'],
+ 'Finance & Accounting':['Show tools and qualifications: Excel, QuickBooks, ACCA or CAT progress.','Describe the size of what you handled, such as budgets, invoices or accounts per month.','Mention accuracy and deadlines, for example “closed month-end reconciliations on time”.'],
+ 'Procurement & Supply Chain':['Mention systems such as SAP and any experience with quotes, tenders or vendor follow-up.','Give numbers: items tracked, suppliers managed, delivery time improved.','Show you understand the offshore supply chain, even from coursework.'],
+ 'HSE':['List certificates first: NEBOSH, IOSH, first aid, HUET.','Describe audits, inspections or risk assessments you took part in.','Show you can write clear incident or safety reports.'],
+ 'Operations & Logistics':['Show coordination work: schedules, crew or cargo movements, who you worked with.','Mention planning tools and any experience under time pressure.','Add numbers such as trips, shipments or people coordinated.'],
+ 'IT & Data':['Link a GitHub or portfolio with two or three small projects.','Name the tools: Python, SQL, Power BI, Excel.','Explain what each project found or improved, in one line.'],
+
+ 'Science & Lab':['List the lab techniques and equipment you have used.','Describe practicals or research projects: question, method, result.','Mention safety training and careful record keeping.'],
+ 'Education & Tutoring':['State the subjects and levels you can teach, with your grades.','Mention any tutoring, mentoring or presenting you have done.','Show patience and clear explanation, for example “helped 5 classmates raise their grades”.']
+};
+var STOP=new Set('with,that,this,from,their,across,between,helping,working,support,teams,entry,level,final,year,students,open,help,role,roles,work,make,such,also,into,over,under,other'.split(','));
+
+var PARTNERS=[["ExxonMobil Guyana","https://corporate.exxonmobil.com/locations/guyana"],["Hess","https://www.hess.com/careers"],["SLB","https://www.slb.com/careers"],["Baker Hughes","https://careers.bakerhughes.com"],["MODEC","https://modec.com/careers/"],["Stena Drilling","https://www.stena-drilling.com"],["Halliburton","https://www.halliburton.com/en/about-us/careers"],["TechnipFMC","https://www.technipfmc.com/en/careers/"],["Saipem","https://www.saipem.com/en/careers"],["Guyana Energy Agency","https://gea.gov.gy"],["GTT","https://gtt.co.gy"],["Guyana Power and Light","https://gplinc.com"],["Environmental Protection Agency","https://epaguyana.org"],["Guyana Geology and Mines Commission","https://ggmc.gov.gy"],["Republic Bank Guyana","https://republicguyana.com"],["University of Guyana","https://uog.edu.gy"]];
+
+var SAMPLE_MODE=true;   /* set to false when the live feed is connected */
+var MAX_AGE_DAYS=45;    /* live mode hides listings older than this */
+var REPORT_EMAIL='';    /* chapter email that receives problem reports */
+var BOARDS=['linkedin.com','indeed.com','glassdoor.com','facebook.com','jobs.google.com'];
+
+var JOBS_URL='jobs.json';  /* the live listings file made by the update script */
+var ALERTS_ON=false;      /* set to true once email alerts are connected */
+var SIGNUP_URL=''; /* paste your signup form endpoint here to switch alerts on */
+var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+
+var jobs=[],sampleJobs=[];try{sampleJobs=JSON.parse(document.getElementById('jobs-data').textContent)}catch(e){}
+function setJobs(list){
+  jobs=list.filter(function(j){
+    if(!FIELDS[j.field]||!/^(Internship|Part-time|Full-time)$/.test(j.type))return false; /* skip rows the page can't display */
+    if(SAMPLE_MODE)return true;
+    if(days(j.posted)>MAX_AGE_DAYS)return false;
+    if(j.closes&&new Date(j.closes+'T23:59:59')<Date.now())return false;
+    return true;
+  });
+  jobs.sort(function(a,b){if(!!a.verified!==!!b.verified)return a.verified?-1:1;return a.posted<b.posted?1:-1});
+}
+var saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('ugspe-saved')||'[]'))}catch(e){}
+var state={f:'all',d:'all',q:''};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return 'company site'}}
+function safe(u){try{var p=new URL(u);return /^https?:$/.test(p.protocol)?p.href:'#'}catch(e){return '#'}}
+function days(d){return Math.floor((Date.now()-new Date(d+'T00:00:00'))/864e5)}
+function ago(d){var n=days(d);return n<=0?'today':n===1?'yesterday':n+' days ago'}
+function jid(j){return j.url+'|'+j.title}
+
+
+function closing(j){
+  if(!j.closes)return '';
+  var left=Math.ceil((new Date(j.closes+'T23:59:59')-Date.now())/864e5),p=j.closes.split('-');
+  if(left<0)return ' Deadline has passed, check the employer’s page.';
+  if(left<=7)return ' <span class="soon">Closes in '+left+(left===1?' day':' days')+'.</span>';
+  return ' Closes '+parseInt(p[2],10)+' '+MONTHS[parseInt(p[1],10)-1]+'.';
+}
+function isBoard(u){var h=host(u);return BOARDS.some(function(b){return h.indexOf(b)>-1})}
+function report(j){
+  var R=['The link doesn’t work','The job is already closed','This looks like a scam','The details are wrong'];
+  var body=encodeURIComponent('Listing: '+j.title+' at '+j.company+'\nLink: '+j.url+'\n\nMore details (optional):');
+  return '<details class="report"><summary>Report a problem</summary>'+(REPORT_EMAIL?'<ul>'+R.map(function(r){return '<li><a href="mailto:'+esc(REPORT_EMAIL)+'?subject='+encodeURIComponent('Report: '+r)+'&amp;body='+body+'">'+esc(r)+'</a></li>'}).join('')+'</ul>':'<p class="note">Reporting isn’t switched on yet. The chapter needs to add its email address.</p>')+'</details>';
+}
+/* one card, used on both the Browse and CV pages */
+function card(j,m){
+  var sv=saved.has(jid(j)),n=days(j.posted);
+  return '<li class="card '+esc(j.type)+'"><div class="top"><span class="tag '+esc(j.type)+'">'+esc(j.type)+'</span><span class="tag Field">'+esc(j.field)+'</span>'+(j.verified?'<span class="tag Verified">Verified by the chapter</span>':'')+(n<=3?'<span class="new">New</span>':'')+(m?'<span class="match">'+m.score+'% match</span>':'')+'</div>'+
+  '<h3>'+esc(j.title)+'</h3><p class="meta"><strong>'+esc(j.company)+'</strong>, '+esc(j.location)+'. Posted '+ago(j.posted)+'.'+closing(j)+'</p><p class="desc">'+esc(j.desc)+'</p>'+(j.schedule?'<p class="sched">Hours: '+esc(j.schedule)+'</p>':'')+
+  (m&&m.why.length?'<p class="why">Matches your CV on: '+m.why.map(esc).join(', ')+'</p>':'')+
+  '<div class="act"><a class="apply" href="'+esc(safe(j.url))+'" target="_blank" rel="noopener noreferrer">Apply on '+esc(host(j.url))+'</a><button type="button" class="save" data-id="'+esc(jid(j))+'" aria-pressed="'+sv+'">'+(sv?'Saved':'Save')+'</button><span class="srcnote">'+(isBoard(j.url)?'Job board link: confirm on the employer’s site':'Employer site')+'</span></div>'+report(j)+'</li>';
+}
+
+/* Browse page */
+function render(){
+  var q=state.q.trim().toLowerCase();
+  var list=jobs.filter(function(j){
+    if(state.f==='Saved'){if(!saved.has(jid(j)))return false}
+    else if(state.f!=='all'&&j.type!==state.f)return false;
+    if(state.d!=='all'&&j.field!==state.d)return false;
+    if($('vOnly').checked&&!j.verified)return false;
+    return !q||(j.title+' '+j.company+' '+j.desc+' '+j.field).toLowerCase().indexOf(q)>-1;
+  });
+  $('count').textContent='Showing '+list.length+' of '+jobs.length+' listings';
+  $('log').innerHTML=list.length?list.map(function(j){return card(j)}).join(''):'<li class="empty"><strong>Nothing matches yet.</strong>Try “Everything” and “All areas”, or clear the search box.</li>';
+  $('savedBtn').textContent='Saved ('+saved.size+')';
+}
+$('fieldChips').innerHTML=['All areas'].concat(Object.keys(FIELDS)).map(function(f,i){return '<button type="button" data-d="'+(i?esc(f):'all')+'" aria-pressed="'+(i===0)+'">'+esc(f)+'</button>'}).join('');
+$('typeSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.f=b.dataset.f;[].forEach.call($('typeSeg').children,function(x){x.setAttribute('aria-pressed',x===b)});render()});
+$('fieldChips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.d=b.dataset.d;[].forEach.call($('fieldChips').children,function(x){x.setAttribute('aria-pressed',x===b)});render()});
+$('q').addEventListener('input',function(e){state.q=e.target.value;render()});
+$('vOnly').addEventListener('change',render);
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.save');if(!b)return;var id=b.dataset.id;
+  if(saved.has(id))saved.delete(id);else saved.add(id);
+  try{localStorage.setItem('ugspe-saved',JSON.stringify(Array.from(saved)))}catch(x){}
+  b.setAttribute('aria-pressed',saved.has(id));b.textContent=saved.has(id)?'Saved':'Save';
+  $('savedBtn').textContent='Saved ('+saved.size+')';if(state.f==='Saved')render();
+});
+$('partners').innerHTML=PARTNERS.map(function(p){return '<li><a href="'+esc(p[1])+'" target="_blank" rel="noopener noreferrer">'+esc(p[0])+'</a></li>'}).join('');
+
+function updNewest(){if(jobs.length){var n=jobs.map(function(j){return j.posted}).sort().pop().split('-');$('updated').textContent='Newest listing: '+parseInt(n[2],10)+' '+MONTHS[parseInt(n[1],10)-1]+' '+n[0]}}
+
+/* CV match */
+function has(t,k){return new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(t)}
+function count(t,re){return (t.match(re)||[]).length}
+async function readFile(f){
+  var n=f.name.toLowerCase();
+  if(n.endsWith('.txt'))return f.text();
+  var buf=await f.arrayBuffer();
+  if(n.endsWith('.pdf')){
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    var pdf=await pdfjsLib.getDocument({data:buf}).promise,t='';
+    for(var i=1;i<=pdf.numPages;i++){var c=await (await pdf.getPage(i)).getTextContent();t+=c.items.map(function(x){return x.str}).join(' ')+'\n'}
+    return t;
+  }
+  if(n.endsWith('.docx'))return (await mammoth.extractRawText({arrayBuffer:buf})).value;
+  throw new Error('type');
+}
+$('cvFile').addEventListener('change',async function(e){
+  var f=e.target.files[0];if(!f)return;$('cvMsg').textContent='Reading your file…';
+  try{$('cvText').value=await readFile(f);$('cvMsg').textContent='File read. Check the text, then press Analyse my CV.'}
+  catch(err){$('cvMsg').textContent='We couldn’t read that file here. Please paste your CV text into the box instead.'}
+});
+function analyse(text){
+  var t=text.toLowerCase(),words=new Set(t.match(/[a-z][a-z+#]{4,}/g)||[]),wc=(text.match(/\S+/g)||[]).length;
+  var fs={},top=null;
+  Object.keys(FIELDS).forEach(function(f){fs[f]=FIELDS[f].filter(function(k){return has(t,k)});if(!top||fs[f].length>fs[top].length)top=f});
+  var student=/student|undergraduate|final.year|expected graduation|bsc|b\.sc|currently studying|year \d/.test(t);
+  var ranked=jobs.map(function(j){
+    var jw=(j.title+' '+j.desc).toLowerCase().match(/[a-z][a-z+#]{4,}/g)||[];
+    var ov=Array.from(new Set(jw)).filter(function(w){return words.has(w)&&!STOP.has(w)&&fs[j.field].indexOf(w)<0});
+
+    var s=Math.min(fs[j.field].length/5,1)*55+Math.min(ov.length/6,1)*30+(((student&&(j.type==='Internship'||j.type==='Part-time'))||(!student&&j.type==='Full-time'))?15:5);
+    return {j:j,m:{score:Math.round(Math.min(98,s)),why:fs[j.field].slice(0,3).concat(ov.slice(0,2))}};
+  }).sort(function(a,b){return b.m.score-a.m.score}).slice(0,3);
+  var checks=[
+   [wc>=250&&wc<=800,'Length is right ('+wc+' words). Aim for one to two pages.','Your CV has '+wc+' words. Aim for 250 to 800 (one to two pages).'],
+   [/[\w.+-]+@[\w-]+\.[\w.]+/.test(text),'Email address found.','Add a professional email address at the top.'],
+   [/\+?\d[\d\s\-()]{6,}\d/.test(text),'Phone number found.','Add a phone number employers can reach.'],
+   [/linkedin|github|portfolio/.test(t),'Online profile or portfolio linked.','Add your LinkedIn (and GitHub if relevant).'],
+   [/summary|objective|profile/.test(t),'Short profile at the top.','Add a 2 to 3 line profile: your course, year and the role you want.'],
+   [/education|university|bsc|degree/.test(t),'Education section found.','Add an Education section with your degree, university and expected graduation.'],
+   [/skills/.test(t),'Skills section found.','Add a Skills section listing software and technical skills.'],
+   [/experience|intern|employment|project|volunteer/.test(t),'Experience or projects found.','Add projects, internships, volunteering or society roles, even small ones.'],
+   [count(text,/\d+\s?%|\$\s?\d|\b\d{2,}\b/g)>=3,'Numbers show your impact.','Add numbers to show results, for example “reduced report time by 20%” or “managed 40 invoices a week”.'],
+   [count(t,/\b(led|managed|analy[sz]ed|designed|built|reduced|improved|coordinated|developed|prepared|supported|created|delivered|implemented|organi[sz]ed)\b/g)>=4,'Strong action verbs used.','Start bullet points with action verbs such as led, built, analysed, coordinated.'],
+   [count(text,/\b(I|my|me)\b/g)<=5,'Professional tone.','Cut “I” and “my”. Write “Analysed well data” instead of “I analysed my well data”.'],
+   [/spe|nebosh|iwcf|huet|bosiet|first aid|petrel|autocad|matlab|acca|cips|sap\b/.test(t),'Industry tools or certificates mentioned.','Add industry items you have: SPE membership, HUET, first aid, Petrel, MATLAB, ACCA, SAP.']
+  ];
+  var good=checks.filter(function(c){return c[0]}).length;
+  var h='<div class="panel"><h2 class="step">Your CV looks strongest for: '+(fs[top].length?esc(top):'no clear area yet')+'</h2>';
+  h+=fs[top].length?'<p class="note">Keywords we found: '+fs[top].slice(0,6).map(esc).join(', ')+'.</p>':'<p class="note">We found few industry keywords. Add a Skills section with the tools and topics you know.</p>';
+  h+='</div><h2 class="step">Best matches from current listings</h2><ul class="list">'+ranked.map(function(r){return card(r.j,r.m)}).join('')+'</ul>';
+  h+='<div class="panel" style="margin-top:18px"><h2 class="step">CV checklist: '+good+' of '+checks.length+' done</h2><ul class="check">'+checks.map(function(c){return '<li class="'+(c[0]?'ok':'fix')+'"><b>'+(c[0]?'Good':'Fix')+'</b><span>'+esc(c[0]?c[1]:c[2])+'</span></li>'}).join('')+'</ul></div>';
+  if(fs[top].length)h+='<div class="panel"><h2 class="step">Tips for '+esc(top)+' roles</h2><ul class="check">'+TIPS[top].map(function(x){return '<li><b>Tip</b><span>'+esc(x)+'</span></li>'}).join('')+'</ul><p class="note">Matches use keywords, so treat them as a guide. Ask a senior student or a lecturer to read your CV too.</p></div>';
+  return h;
+}
+$('cvGo').addEventListener('click',function(){
+  var v=$('cvText').value.trim();
+  if(v.split(/\s+/).length<30){$('cvMsg').textContent='Please upload or paste your full CV first (at least a few lines).';return}
+  $('cvMsg').textContent='';$('cvOut').innerHTML=analyse(v);$('cvOut').scrollIntoView({behavior:'smooth'});
+});
+
+/* Email alerts */
+$('aFields').innerHTML=Object.keys(FIELDS).map(function(f){return '<label><input type="checkbox" value="'+esc(f)+'"> '+esc(f)+'</label>'}).join('');
+$('alertForm').addEventListener('submit',async function(e){
+  e.preventDefault();var m=$('aMsg');
+  var email=$('email').value.trim();
+  var types=[].map.call(document.querySelectorAll('#aTypes input:checked'),function(x){return x.value});
+  var fields=[].map.call(document.querySelectorAll('#aFields input:checked'),function(x){return x.value});
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.textContent='Please enter a valid email address.';return}
+  if(!types.length||!fields.length){m.textContent='Choose at least one type and one area.';return}
+  var pref={email:email,types:types,fields:fields,keywords:$('kw').value.trim()};
+  try{localStorage.setItem('ugspe-alert',JSON.stringify(pref))}catch(x){}
+  if(!SIGNUP_URL){m.textContent='Saved on this device. Emails are not switched on yet: the chapter still needs to connect a mailing service.';return}
+  try{var r=await fetch(SIGNUP_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pref)});m.textContent=r.ok?'You’re signed up. We’ll email you when a match appears.':'Something went wrong. Please try again later.'}
+  catch(x){m.textContent='We couldn’t reach the signup service. Please try again later.'}
+});
+
+/* tabs, using the URL hash */
+function route(){
+  var h=(location.hash||'#jobs').slice(1);if(['jobs','cv','alerts'].indexOf(h)<0||(h==='alerts'&&!SAMPLE_MODE&&!ALERTS_ON))h='jobs';
+  ['jobs','cv','alerts'].forEach(function(n){$('view-'+n).hidden=n!==h});
+  [].forEach.call(document.querySelectorAll('.tabs a'),function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+
+function start(list,live){
+  SAMPLE_MODE=!live;setJobs(list);
+  $('sampleBanner').hidden=live;
+  document.querySelector('.tabs a[href="#alerts"]').hidden=live&&!ALERTS_ON;
+  route();updNewest();render();
+}
+window.addEventListener('hashchange',route);
+start(sampleJobs,false);
+if(JOBS_URL){fetch(JOBS_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(l){if(Array.isArray(l))start(l,true)}).catch(function(){})}
+})();
+</script>
+</body>
+</html>
