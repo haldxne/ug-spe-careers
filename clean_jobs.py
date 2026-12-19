@@ -12,7 +12,8 @@ from datetime import date, datetime, timedelta
 from urllib.parse import urlparse
 
 MAX_AGE_DAYS = 45
-BOARDS  = ["linkedin.com", "indeed.com", "glassdoor.com", "facebook.com", "jobs.google.com"]
+# CHANGED: more job boards, so the employer's own link is preferred when a job is found twice
+BOARDS  = ["linkedin.com", "indeed.com", "glassdoor.com", "facebook.com", "rigzone.com", "topjobs.gy", "ziprecruiter.com", "jooble.org", "talent.com", "simplyhired.com", "careerjet.com", "adzuna.com", "jobs.google.com"]
 BLOCKED = []   # add domains you never want to show
 CLOSED_PHRASES = ["no longer available", "no longer accepting", "position has been filled",
                   "job has expired", "this job is closed", "posting has expired", "job not found"]
