@@ -2,13 +2,13 @@ name: Update jobs and publish site
 
 on:
   schedule:
-    - cron: "30 5 */3 * *"    # CHANGED: search Google every 3 days (uses Serper credits)
-    - cron: "0 */12 * * *"    # CHANGED: check links twice a day (uses no credits)
+    - cron: "30 5 */3 * *"
+    - cron: "0 */12 * * *"
   workflow_dispatch:           # lets you press "Run workflow" by hand
   push:
     branches: [main]           # republish when you edit the site
 
-concurrency:                   # CHANGED: runs wait for each other so they never clash
+concurrency:
   group: update-site
   cancel-in-progress: false
 
@@ -26,9 +26,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Search for new listings
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 5 */3 * *'   # CHANGED: only the 3-day run (or a manual run) searches
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 5 */3 * *'
         run: python fetch_jobs.py
         env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}   # CHANGED: key for the Google Jobs source
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
       - name: Check links and tidy the list
         if: github.event_name != 'push'
@@ -38,10 +39,10 @@ jobs:
         run: |
           git config user.name "jobs-bot"
           git config user.email "jobs-bot@users.noreply.github.com"
-          git add jobs.json seen.json raw_jobs.json   # CHANGED: raw_jobs.json is saved so the twice-daily check has a list to work on
+          git add jobs.json seen.json raw_jobs.json dropped.json   # CHANGED: also saves the list of dropped results
           if ! git diff --cached --quiet; then
             git commit -m "Update jobs"
-            git pull --rebase   # CHANGED
+            git pull --rebase
             git push
           fi
       - name: Prepare the website files
